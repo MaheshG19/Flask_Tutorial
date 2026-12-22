@@ -1,4 +1,5 @@
 from flask import Flask
+from uuid import UUID
 
 app=Flask(__name__)
 
@@ -24,9 +25,17 @@ def user():
 def user_name(name):
     return f"Hello {name} "
 
-@app.route('/user/<name>/<age>')
-def user_name_age(name,age):
-    return f"Hello {name} your age is {age}"
+@app.route('/user/<string:name>/<int:age>/<float:salary>')
+def user_name_age_salary(name,age,salary):
+    return f"Hello {name} your age is {age} and your salary is {salary}"
+
+@app.route('/user/<path:files>')
+def user_files(files):
+    return f"hello {files}"
+
+@app.route('/student/<uuid:id>')
+def student_id(id):
+    return str(id)
 
 if __name__=='__main__':
     app.run(debug=True)
